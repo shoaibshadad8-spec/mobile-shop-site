@@ -33,6 +33,17 @@ const productIcon = (name) => {
   return "📦";
 };
 
+const serviceIcon = (name) => {
+  if (/شاشة/.test(name)) return "📱";
+  if (/بطارية/.test(name)) return "🔋";
+  if (/شحن|سوكت/.test(name)) return "🔌";
+  if (/مايك/.test(name)) return "🎤";
+  if (/سماعة/.test(name)) return "🎧";
+  if (/باور/.test(name)) return "🔘";
+  if (/غطاء|ضهر/.test(name)) return "🛡️";
+  return "🛠️";
+};
+
 function PhoneBody({ children }) {
   return (
     <>
@@ -168,6 +179,7 @@ function ItemList({ items, cart, onChange }) {
     <ul className="list">
       {items.map((item) => (
         <li className="item" key={item.id}>
+          <span className="ico" aria-hidden="true">{serviceIcon(item.name)}</span>
           <Info item={item} />
           <Control item={item} qty={cart[item.id]} onChange={onChange} />
         </li>
@@ -375,7 +387,13 @@ export default function App() {
                       وفّر {(item.oldPrice - item.price).toLocaleString("ar-EG")} ج
                     </span>
                   )}
-                  {/شاشة/.test(item.name) ? <ScreenArt /> : <BatteryArt />}
+                  {item.image ? (
+                    <img className="real" src={item.image} alt={item.name} loading="lazy" />
+                  ) : /شاشة/.test(item.name) ? (
+                    <ScreenArt />
+                  ) : (
+                    <BatteryArt />
+                  )}
                 </div>
                 <Info item={item} />
                 <Control item={item} qty={cart[item.id]} onChange={change} />
