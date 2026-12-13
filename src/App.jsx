@@ -1,6 +1,9 @@
 import { useMemo, useState } from "react";
 import { SHOP, SERVICES, PRODUCTS } from "./data.js";
 
+const SIGN_IMG = "/sigo.jpg";
+const SHOP_IMG = "/shop.jpeg";
+
 const money = (n) => (n ? `${n.toLocaleString("ar-EG")} ج` : "اسأل عن السعر");
 const PAY = [
   { id: "cash", label: "كاش عند الاستلام من المحل" },
@@ -53,6 +56,7 @@ export default function App() {
       </header>
 
       <main>
+        <img className="pic" src={SIGN_IMG} alt={`يافطة ${SHOP.name}`} />
         <section className="hero">
           <div className="hero-text">
             <p className="kicker">{SHOP.tagline} في {SHOP.village}</p>
@@ -65,6 +69,8 @@ export default function App() {
           </div>
           <Owner />
         </section>
+
+        <img className="pic" src={SHOP_IMG} alt="المحل من الداخل" loading="lazy" />
 
         <aside className="offer">
           <b>عرض الشاشات:</b> خصم 50 جنيه على أي شاشة + سكرينة مركّبة معاها.
@@ -107,7 +113,6 @@ export default function App() {
         </section>
 
         <section className="sec visit">
-          <img src={SHOP.shopPhoto} alt="المحل من الداخل" loading="lazy" />
           <div>
             <h2>زورنا في المحل</h2>
             <p>{SHOP.address}</p>
