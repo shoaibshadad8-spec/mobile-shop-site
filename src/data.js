@@ -1,4 +1,3 @@
-
 export const SHOP = {
   name: "كينج فون – شعيب",
   tagline: "صيانة موبايلات فورية",
@@ -37,27 +36,22 @@ export const SERVICES = [
   { id: "s12", name: "شاشة نوكيا", price: 90, oldPrice: 100 },
 ];
 
-// عروض تغيير الشاشات والبطاريات
-// أسعار الشاشات شاملة التركيب والصيانة
+// عروض تغيير الشاشات والبطاريات (الأسعار شاملة التركيب والصيانة)
 export const OFFERS = [
   {
     id: "o1",
-    name: "تغيير شاشة فئة متوسطة",
+    name: "تغيير شاشة فئة متوسطة - النوع الأول",
     oldPrice: 750,
     price: 690,
     gift: "سكرينة حماية هدية",
-    type: "maintenance",
-    includesInstallation: true,
     description: "السعر شامل تركيب الشاشة والصيانة",
   },
   {
     id: "o2",
-    name: "تغيير شاشة فئة متوسطة",
+    name: "تغيير شاشة فئة متوسطة - النوع التاني",
     oldPrice: 650,
     price: 600,
     gift: "سكرينة حماية هدية",
-    type: "maintenance",
-    includesInstallation: true,
     description: "السعر شامل تركيب الشاشة والصيانة",
   },
   {
@@ -65,16 +59,14 @@ export const OFFERS = [
     name: "تغيير بطارية نوع أول",
     oldPrice: 350,
     price: 290,
-    type: "maintenance",
-    includesInstallation: true,
+    description: "السعر شامل التركيب",
   },
   {
     id: "o4",
     name: "تغيير بطارية نوع تاني",
     oldPrice: 300,
     price: 250,
-    type: "maintenance",
-    includesInstallation: true,
+    description: "السعر شامل التركيب",
   },
 ];
 
@@ -115,23 +107,9 @@ export const PRODUCTS = {
       oldPrice: 250,
       image: "/samsung-45w.jpg",
     },
-    {
-      id: "p15",
-      name: "كابل ZOZA D77V Micro USB",
-      price: 45,
-      oldPrice: 50,
-    },
-    {
-      id: "p16",
-      name: "كابل ANKER AK-2 Micro USB",
-      price: 45,
-      oldPrice: 60,
-    },
-    {
-      id: "p17",
-      name: "كابل X195 Type-C",
-      price: 50,
-    },
+    { id: "p15", name: "كابل ZOZA D77V Micro USB", price: 45, oldPrice: 50 },
+    { id: "p16", name: "كابل ANKER AK-2 Micro USB", price: 45, oldPrice: 60 },
+    { id: "p17", name: "كابل X195 Type-C", price: 50 },
     {
       id: "p18",
       name: "كابل Number One N-29 Type-C",
@@ -159,33 +137,16 @@ export const PRODUCTS = {
       price: 65,
       oldPrice: 75,
     },
-    {
-      id: "p22",
-      name: "شاحن T82",
-      price: 65,
-      oldPrice: 75,
-      description: "2.1A",
-    },
+    { id: "p22", name: "شاحن T82", price: 65, oldPrice: 75, description: "2.1A" },
   ],
 
   "سماعات": [
     { id: "p10", name: "سماعة سلك", price: 70 },
-    {
-      id: "p23",
-      name: "سماعة YISON CX330",
-      price: 60,
-      oldPrice: 75,
-    },
-    {
-      id: "p24",
-      name: "سماعة D21 Extra Bass",
-      price: 45,
-    },
+    { id: "p23", name: "سماعة YISON CX330", price: 60, oldPrice: 75 },
+    { id: "p24", name: "سماعة D21 Extra Bass", price: 45 },
   ],
 
-  "باور بانك": [
-    { id: "p11", name: "باور بانك", price: 450 },
-  ],
+  "باور بانك": [{ id: "p11", name: "باور بانك", price: 450 }],
 
   "كروت وباقات": [
     { id: "p12", name: "كارت شحن 10 جنيه", price: 10 },
