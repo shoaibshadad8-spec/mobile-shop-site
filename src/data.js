@@ -6,7 +6,6 @@ export const SHOP = {
 
   whatsapp: "201157251575",
   phone: "01157251575",
-
   vodafoneCash: "01157251575",
 
   hours: "كل يوم من 9 صباحاً إلى 12 مساءً",
@@ -45,15 +44,32 @@ export const PRODUCTS = {
   ],
 
   "شواحن وكابلات": [
-    { id: "p7", name: "شاحن سريع", price: 150 },
-    { id: "p8", name: "كابل شحن", price: 60 },
-    { id: "p9", name: "سماعة سلك", price: 70 },
-    { id: "p10", name: "باور بانك", price: 450 },
+    {
+      id: "p7",
+      name: "شاحن سريع",
+      price: 150,
+    },
+    {
+      id: "p8",
+      name: "كابل ZOZA Micro USB",
+      price: 70,
+      oldPrice: 85,
+      image: "/zoza-micro-usb.jpg",
+    },
+    {
+      id: "p9",
+      name: "شاحن Samsung 45W PD USB-C",
+      price: 190,
+      oldPrice: 250,
+      image: "/samsung-45w.jpg",
+    },
+    { id: "p10", name: "سماعة سلك", price: 70 },
+    { id: "p11", name: "باور بانك", price: 450 },
   ],
 
   "كروت وباقات": [
-    { id: "p11", name: "كارت شحن 10 جنيه", price: 10 },
-    { id: "p12", name: "كارت شحن 25 جنيه", price: 25 },
-    { id: "p13", name: "باقة نت (اسأل عن العروض)", price: 0 },
+    { id: "p12", name: "كارت شحن 10 جنيه", price: 10 },
+    { id: "p13", name: "كارت شحن 25 جنيه", price: 25 },
+    { id: "p14", name: "باقة نت (اسأل عن العروض)", price: 0 },
   ],
 };
