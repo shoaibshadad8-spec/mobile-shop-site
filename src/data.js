@@ -15,13 +15,13 @@ name: "كينج فون – شعيب",
 
 export const SERVICES = [
   { id: "s1", name: "تغيير شاشة", price: 600, from: true },
-  { id: "s2", name: "تغيير بطارية", price: 150, from: true },
+  { id: "s2", name: "تغيير بطارية", price: 200, from: true },
   { id: "s3", name: "فلتة شحن", price: 100, from: true },
-  { id: "s4", name: "فلتة باور", price: 100, from: true },
-  { id: "s5", name: "سوكت شحن", price: 80, from: true },
-  { id: "s6", name: "مايك", price: 80, from: true },
+  { id: "s4", name: "فلتة باور", price: 75, from: true },
+  { id: "s5", name: "سوكت شحن", price: 70, from: true },
+  { id: "s6", name: "مايك", price: 45, from: true },
   { id: "s7", name: "غطاء خلفي (ضهر)", price: 100, from: true },
-  { id: "s8", name: "صيانة نوكيا", price: 50, from: true },
+  { id: "s8", name: "صيانة نوكيا", price: 45, from: true },
 ];
 
 export const PRODUCTS = {
