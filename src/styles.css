@@ -315,3 +315,60 @@ small { color: var(--mut); }
   .product-card { padding: 9px; }
   .product-card .name { font-size: .9rem; }
 }
+
+/* صورة المحل في أول الصفحة */
+.cover {
+  position: relative;
+  margin: 0 calc(-1 * var(--s));
+  overflow: hidden;
+  background: var(--gd);
+}
+.cover img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.cover figcaption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 36px var(--s) 14px;
+  background: linear-gradient(to top, #000000b3, transparent);
+  color: #fff;
+}
+.cover figcaption strong { font-size: 1.25rem; font-weight: 900; }
+.cover figcaption span { font-size: .95rem; font-weight: 700; color: var(--y); }
+
+/* كروت العروض برسمة الصيانة */
+.art-wrap {
+  position: relative;
+  background: linear-gradient(145deg, #12352d, #0a3f35);
+}
+.art { width: 100%; height: 100%; }
+.badge {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 8px;
+  z-index: 1;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--y);
+  color: var(--yd);
+  font-size: .8rem;
+  font-weight: 900;
+}
+
+@keyframes hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .float { animation: hover 2.4s ease-in-out infinite; }
+}
+
+@media (min-width: 600px) {
+  .cover { margin-inline: -24px; }
+  .cover img { aspect-ratio: 16 / 9; }
+}
