@@ -33,6 +33,77 @@ const productIcon = (name) => {
   return "📦";
 };
 
+function PhoneBody({ children }) {
+  return (
+    <>
+      <rect x="58" y="70" width="84" height="76" rx="12" fill="#25352f" />
+      <rect x="58" y="70" width="84" height="76" rx="12" fill="none" stroke="#3f564e" strokeWidth="2" />
+      <rect x="68" y="78" width="22" height="14" rx="3" fill="#c9a227" />
+      <circle cx="120" cy="86" r="8" fill="#0e1613" stroke="#4b625a" strokeWidth="2" />
+      <circle cx="120" cy="86" r="3" fill="#2b4a6b" />
+      {children}
+      {[[66, 138], [134, 138], [66, 100], [134, 100]].map(([cx, cy]) => (
+        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="2.4" fill="#9aa9a4" />
+      ))}
+    </>
+  );
+}
+
+function ScreenArt() {
+  return (
+    <svg viewBox="0 0 200 150" className="art" aria-hidden="true">
+      <defs>
+        <linearGradient id="scrGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#38bdf8" />
+          <stop offset="1" stopColor="#6366f1" />
+        </linearGradient>
+      </defs>
+      <PhoneBody>
+        <rect x="68" y="100" width="64" height="34" rx="4" fill="#3b4f48" />
+        <rect x="74" y="106" width="52" height="4" rx="2" fill="#566d65" />
+        <rect x="74" y="114" width="36" height="4" rx="2" fill="#566d65" />
+      </PhoneBody>
+      <g className="float">
+        <rect x="54" y="4" width="92" height="56" rx="9" fill="#0e1613" />
+        <rect x="58" y="8" width="84" height="48" rx="6" fill="url(#scrGrad)" />
+        <polygon points="58,8 96,8 74,56 58,56" fill="#fff" opacity=".2" />
+        <rect x="90" y="10" width="20" height="4" rx="2" fill="#0e1613" opacity=".6" />
+      </g>
+      <path d="M100 62 v6 m-4 -3 l4 4 l4 -4" stroke="#f5c518" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <g transform="rotate(35 168 100)">
+        <rect x="165" y="70" width="6" height="40" rx="2" fill="#b8c4c0" />
+        <rect x="162" y="104" width="12" height="26" rx="5" fill="#f5c518" />
+      </g>
+      <text x="26" y="30" fontSize="14" fill="#f5c518">✦</text>
+      <text x="170" y="26" fontSize="10" fill="#f5c518">✦</text>
+    </svg>
+  );
+}
+
+function BatteryArt() {
+  return (
+    <svg viewBox="0 0 200 150" className="art" aria-hidden="true">
+      <defs>
+        <linearGradient id="batGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#4ade80" />
+          <stop offset="1" stopColor="#15803d" />
+        </linearGradient>
+      </defs>
+      <PhoneBody>
+        <rect x="68" y="100" width="64" height="34" rx="4" fill="none" stroke="#566d65" strokeWidth="2" strokeDasharray="5 4" />
+      </PhoneBody>
+      <g className="float">
+        <rect x="62" y="14" width="76" height="40" rx="7" fill="url(#batGrad)" />
+        <rect x="138" y="27" width="7" height="14" rx="2" fill="#15803d" />
+        <polygon points="104,20 90,36 99,36 95,50 111,32 102,32" fill="#fff8d9" />
+      </g>
+      <path d="M100 58 v8 m-4 -3 l4 4 l4 -4" stroke="#f5c518" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="28" y="34" fontSize="14" fill="#f5c518">✦</text>
+      <text x="166" y="30" fontSize="10" fill="#f5c518">✦</text>
+    </svg>
+  );
+}
+
 function Control({ item, qty, onChange }) {
   if (!qty) {
     return (
@@ -208,6 +279,16 @@ export default function App() {
       </header>
 
       <main>
+        {SHOP.shopPhoto && (
+          <figure className="cover">
+            <img src={SHOP.shopPhoto} alt={`محل ${SHOP.name}`} />
+            <figcaption>
+              <strong>{SHOP.name}</strong>
+              <span>📍 {SHOP.village}</span>
+            </figcaption>
+          </figure>
+        )}
+
         {SHOP.signImage && (
           <img className="sign" src={SHOP.signImage} alt={SHOP.name} />
         )}
@@ -252,7 +333,22 @@ export default function App() {
             <h2>العروض</h2>
           </div>
           <p className="hint">اضغط + لإضافة العرض لطلبك.</p>
-          <ItemList items={OFFERS} cart={cart} onChange={change} />
+          <ul className="product-grid">
+            {OFFERS.map((item) => (
+              <li className="product-card" key={item.id}>
+                <div className="product-image art-wrap">
+                  {item.oldPrice > item.price && (
+                    <span className="badge">
+                      وفّر {(item.oldPrice - item.price).toLocaleString("ar-EG")} ج
+                    </span>
+                  )}
+                  {/شاشة/.test(item.name) ? <ScreenArt /> : <BatteryArt />}
+                </div>
+                <Info item={item} />
+                <Control item={item} qty={cart[item.id]} onChange={change} />
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="sec" id="services">
@@ -327,17 +423,6 @@ export default function App() {
           <h2>زورنا في المحل</h2>
           <p>📍 {SHOP.address}</p>
           <p className="hours">🕘 {SHOP.hours}</p>
-          {SHOP.shopPhoto && (
-            <figure className="shop-wrap">
-              <img
-                className="shop"
-                src={SHOP.shopPhoto}
-                alt="واجهة المحل"
-                loading="lazy"
-              />
-              <figcaption>{SHOP.name}</figcaption>
-            </figure>
-          )}
           <div className="row">
             <a
               className="btn"
