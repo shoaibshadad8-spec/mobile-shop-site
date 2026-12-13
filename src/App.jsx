@@ -1,11 +1,16 @@
-import { useMemo, useState } from "react";
-import { SHOP, SERVICES, PRODUCTS } from "./data.js";
-
-const SIGN_IMAGE = "/sigo.jpg";
-const SHOP_IMAGE = "/shop.jpeg";
+import { useEffect, useMemo, useState } from "react";
+import {
+  SHOP,
+  SERVICES,
+  OFFERS,
+  NOKIA_BATTERIES,
+  PRODUCTS,
+} from "./data.js";
 
 const money = (value) =>
-  value ? `${value.toLocaleString("ar-EG")} ج` : "اسأل عن السعر";
+  typeof value === "number" && value > 0
+    ? `${value.toLocaleString("ar-EG")} ج`
+    : "اسأل عن السعر";
 
 const PAY = [
   { id: "cash", label: "كاش عند الاستلام من المحل" },
@@ -14,8 +19,8 @@ const PAY = [
 
 const normalizePhone = (value) =>
   value
-    .replace(/[٠-٩]/g, (digit) => "٠١٢٣٤٥٦٧٨٩".indexOf(digit))
-    .replace(/[۰-۹]/g, (digit) => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
+    .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
     .replace(/\s|-/g, "");
 
 const productIcon = (name) => {
@@ -28,10 +33,64 @@ const productIcon = (name) => {
   return "📦";
 };
 
+function Control({ item, qty, onChange }) {
+  if (!qty) {
+    return (
+      <button
+        className="add"
+        aria-label={`إضافة ${item.name}`}
+        onClick={() => onChange(item.id, 1)}
+      >
+        +
+      </button>
+    );
+  }
+  return (
+    <div className="qty">
+      <button aria-label="نقص" onClick={() => onChange(item.id, -1)}>
+        −
+      </button>
+      <span>{qty}</span>
+      <button aria-label="زيادة" onClick={() => onChange(item.id, 1)}>
+        +
+      </button>
+    </div>
+  );
+}
+
+function Info({ item }) {
+  return (
+    <div className="item-info">
+      <span className="name">{item.name}</span>
+      {item.description && <span className="desc">{item.description}</span>}
+      {item.gift && <span className="gift">🎁 {item.gift}</span>}
+      <span className="price">
+        {item.from && "من "}
+        {money(item.price)}
+        {item.oldPrice > 0 && <span className="old">{money(item.oldPrice)}</span>}
+      </span>
+    </div>
+  );
+}
+
+function ItemList({ items, cart, onChange }) {
+  return (
+    <ul className="list">
+      {items.map((item) => (
+        <li className="item" key={item.id}>
+          <Info item={item} />
+          <Control item={item} qty={cart[item.id]} onChange={onChange} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function App() {
   const [cart, setCart] = useState({});
   const [tab, setTab] = useState(Object.keys(PRODUCTS)[0]);
   const [open, setOpen] = useState(false);
+  const [touched, setTouched] = useState(false);
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -40,15 +99,33 @@ export default function App() {
     note: "",
   });
 
+  useEffect(() => {
+    document.documentElement.lang = "ar";
+    document.documentElement.dir = "rtl";
+    document.title = `${SHOP.name} | ${SHOP.tagline}`;
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   const all = useMemo(
     () =>
-      [...SERVICES, ...Object.values(PRODUCTS).flat()].reduce(
-        (result, item) => {
-          result[item.id] = item;
-          return result;
-        },
-        {}
-      ),
+      [
+        ...SERVICES,
+        ...OFFERS,
+        ...NOKIA_BATTERIES,
+        ...Object.values(PRODUCTS).flat(),
+      ].reduce((result, item) => {
+        result[item.id] = item;
+        return result;
+      }, {}),
     []
   );
 
@@ -57,10 +134,8 @@ export default function App() {
     .map(([id, quantity]) => ({ ...all[id], q: quantity }));
 
   const count = lines.reduce((sum, item) => sum + item.q, 0);
-  const total = lines.reduce(
-    (sum, item) => sum + (item.price || 0) * item.q,
-    0
-  );
+  const total = lines.reduce((sum, item) => sum + (item.price || 0) * item.q, 0);
+  const hasFrom = lines.some((item) => item.from);
 
   const change = (id, amount) => {
     setCart((current) => {
@@ -73,24 +148,344 @@ export default function App() {
   };
 
   const updateForm = (key) => (event) => {
-    setForm((current) => ({ ...current, [key]: event.target.value }));
+    const value = event.target.value;
+    setForm((current) => ({ ...current, [key]: value }));
   };
 
   const phone = normalizePhone(form.phone);
-  const valid = form.name.trim().length > 1 && /^01[0125]\d{8}$/.test(phone);
+  const nameOk = form.name.trim().length > 1;
+  const phoneOk = /^01[0125]\d{8}$/.test(phone);
+  const valid = nameOk && phoneOk && lines.length > 0;
 
   const send = () => {
+    setTouched(true);
     if (!valid) return;
 
     const rows = lines.map(
       (item) =>
         `• ${item.name}${item.q > 1 ? ` ×${item.q}` : ""}${
-          item.price ? ` (${money(item.price * item.q)})` : ""
+          item.price
+            ? ` (${item.from ? "من " : ""}${money(item.price * item.q)})`
+            : ""
         }`
     );
+
+    const payLabel = PAY.find((p) => p.id === form.pay)?.label || "";
 
     const message = [
       `السلام عليكم، أنا ${form.name.trim()}`,
       "عايز أطلب:",
-      ...(rows.length ? rows : ["• طلب جديد"]),
-      form.model && `موديل الجهاز: ${form.model}`,
+      ...rows,
+      form.model.trim() && `موديل الجهاز: ${form.model.trim()}`,
+      form.note.trim() && `ملاحظات: ${form.note.trim()}`,
+      `طريقة الدفع: ${payLabel}`,
+      total > 0 &&
+        `الإجمالي${hasFrom ? " (تقريبي، بعد الفحص)" : ""}: ${money(total)}`,
+      `رقم موبايلي: ${phone}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    window.open(
+      `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener"
+    );
+  };
+
+  const openOrder = () => {
+    setTouched(false);
+    setOpen(true);
+  };
+
+  return (
+    <>
+      <header className="top">
+        <strong>{SHOP.name}</strong>
+        <a className="btn small" href={`tel:${SHOP.phone}`}>
+          📞 اتصل
+        </a>
+      </header>
+
+      <main>
+        {SHOP.signImage && (
+          <img className="sign" src={SHOP.signImage} alt={SHOP.name} />
+        )}
+
+        <section className="hero">
+          <div className="hero-text">
+            <p className="kicker">{SHOP.village}</p>
+            <h1>
+              {SHOP.tagline} <span className="two">في دقايق</span>
+            </h1>
+            <p className="lead">
+              صيانة وإكسسوارات وكروت شحن بأسعار واضحة. اختار اللي محتاجه وابعت
+              طلبك على واتساب.
+            </p>
+            <div className="row">
+              <a className="btn" href="#offers">
+                شوف العروض
+              </a>
+              <a
+                className="btn ghost"
+                href={`https://wa.me/${SHOP.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                واتساب
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <div className="offer">
+          <span>🎁</span>
+          <div>
+            <b>عروض على الشاشات والبطاريات</b>
+            <p>أسعار الشاشات شاملة التركيب والصيانة</p>
+          </div>
+        </div>
+
+        <section className="sec" id="offers">
+          <div className="section-heading">
+            <span className="section-icon">🔥</span>
+            <h2>العروض</h2>
+          </div>
+          <p className="hint">اضغط + لإضافة العرض لطلبك.</p>
+          <ItemList items={OFFERS} cart={cart} onChange={change} />
+        </section>
+
+        <section className="sec" id="services">
+          <div className="section-heading">
+            <span className="section-icon">🛠️</span>
+            <h2>خدمات الصيانة</h2>
+          </div>
+          <p className="hint">
+            الأسعار المكتوب جنبها "من" هي ابتداءً من، والسعر النهائي بعد الفحص.
+          </p>
+          <ItemList items={SERVICES} cart={cart} onChange={change} />
+        </section>
+
+        <section className="sec" id="nokia">
+          <div className="section-heading">
+            <span className="section-icon">🔋</span>
+            <h2>بطاريات نوكيا</h2>
+          </div>
+          <ItemList items={NOKIA_BATTERIES} cart={cart} onChange={change} />
+        </section>
+
+        <section className="sec" id="products">
+          <div className="section-heading">
+            <span className="section-icon">🛒</span>
+            <h2>المنتجات والإكسسوارات</h2>
+          </div>
+
+          <div className="tabs" role="tablist">
+            {Object.keys(PRODUCTS).map((category) => (
+              <button
+                key={category}
+                role="tab"
+                aria-selected={tab === category}
+                className={tab === category ? "on" : ""}
+                onClick={() => setTab(category)}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+
+          <ul className="product-grid">
+            {PRODUCTS[tab].map((item) => (
+              <li className="product-card" key={item.id}>
+                <div className="product-image">
+                  {item.image ? (
+                    <img src={item.image} alt={item.name} loading="lazy" />
+                  ) : (
+                    <span>{productIcon(item.name)}</span>
+                  )}
+                </div>
+                <Info item={item} />
+                <Control item={item} qty={cart[item.id]} onChange={change} />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="sec">
+          <div className="section-heading">
+            <span className="section-icon">📋</span>
+            <h2>إزاي تطلب؟</h2>
+          </div>
+          <ol className="steps">
+            <li>اختار الخدمة أو المنتج واضغط +</li>
+            <li>اضغط على شريط "اطلب الآن" واكتب اسمك ورقمك</li>
+            <li>هيفتح لك واتساب بالطلب جاهز، ابعته وهنكلمك</li>
+          </ol>
+        </section>
+
+        <section className="visit" id="visit">
+          <h2>زورنا في المحل</h2>
+          <p>📍 {SHOP.address}</p>
+          <p className="hours">🕘 {SHOP.hours}</p>
+          {SHOP.shopPhoto && (
+            <figure className="shop-wrap">
+              <img
+                className="shop"
+                src={SHOP.shopPhoto}
+                alt="واجهة المحل"
+                loading="lazy"
+              />
+              <figcaption>{SHOP.name}</figcaption>
+            </figure>
+          )}
+          <div className="row">
+            <a
+              className="btn"
+              href={SHOP.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              📍 الموقع على الخريطة
+            </a>
+            <a className="btn ghost dark" href={`tel:${SHOP.phone}`}>
+              📞 {SHOP.phone}
+            </a>
+          </div>
+          <a
+            className="whatsapp-link"
+            href={`https://wa.me/${SHOP.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 كلمنا على واتساب
+          </a>
+        </section>
+
+        <footer>
+          © {new Date().getFullYear()} {SHOP.name} – {SHOP.village}
+        </footer>
+      </main>
+
+      {count > 0 && !open && (
+        <button className="cartbar" onClick={openOrder}>
+          <span>🛒 اطلب الآن ({count.toLocaleString("ar-EG")})</span>
+          <span>{total > 0 ? money(total) : ""}</span>
+        </button>
+      )}
+
+      {open && (
+        <div className="overlay" onClick={() => setOpen(false)}>
+          <div
+            className="sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-label="تأكيد الطلب"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sheet-head">
+              <h2>طلبك</h2>
+              <button className="x" aria-label="إغلاق" onClick={() => setOpen(false)}>
+                ✕
+              </button>
+            </div>
+
+            {lines.length === 0 ? (
+              <p className="empty-order">لسه مختارتش حاجة. ارجع واضغط + على اللي محتاجه.</p>
+            ) : (
+              <ul className="mini">
+                {lines.map((item) => (
+                  <li key={item.id}>
+                    <div className="item-info">
+                      <span className="name">{item.name}</span>
+                      <span className="price">
+                        {item.from && "من "}
+                        {money(item.price * item.q)}
+                      </span>
+                    </div>
+                    <Control item={item} qty={item.q} onChange={change} />
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {total > 0 && (
+              <p className="total">
+                الإجمالي{hasFrom ? " (تقريبي)" : ""}: {money(total)}
+              </p>
+            )}
+
+            <label>
+              الاسم
+              <input
+                value={form.name}
+                onChange={updateForm("name")}
+                autoComplete="name"
+                placeholder="اسمك"
+              />
+              {touched && !nameOk && <small className="err">اكتب اسمك</small>}
+            </label>
+
+            <label>
+              رقم الموبايل
+              <input
+                value={form.phone}
+                onChange={updateForm("phone")}
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="01xxxxxxxxx"
+              />
+              {touched && !phoneOk && (
+                <small className="err">اكتب رقم موبايل مصري صحيح (11 رقم)</small>
+              )}
+            </label>
+
+            <label>
+              موديل الجهاز (اختياري)
+              <input
+                value={form.model}
+                onChange={updateForm("model")}
+                placeholder="مثال: سامسونج A12"
+              />
+            </label>
+
+            <fieldset>
+              <legend>طريقة الدفع</legend>
+              {PAY.map((p) => (
+                <label className="radio" key={p.id}>
+                  <input
+                    type="radio"
+                    name="pay"
+                    checked={form.pay === p.id}
+                    onChange={() => setForm((c) => ({ ...c, pay: p.id }))}
+                  />
+                  {p.label}
+                </label>
+              ))}
+              {form.pay === "vf" && (
+                <small>حوّل على رقم فودافون كاش: {SHOP.vodafoneCash}</small>
+              )}
+            </fieldset>
+
+            <label>
+              ملاحظات (اختياري)
+              <textarea
+                rows={3}
+                value={form.note}
+                onChange={updateForm("note")}
+                placeholder="أي تفاصيل تانية"
+              />
+            </label>
+
+            {touched && lines.length === 0 && (
+              <small className="err">اختار خدمة أو منتج الأول</small>
+            )}
+
+            <button className="btn wa" onClick={send}>
+              إرسال الطلب على واتساب
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
