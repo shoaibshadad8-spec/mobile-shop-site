@@ -36,13 +36,13 @@ const productIcon = (name) => {
 function PhoneBody({ children }) {
   return (
     <>
-      <rect x="58" y="70" width="84" height="76" rx="12" fill="#25352f" />
-      <rect x="58" y="70" width="84" height="76" rx="12" fill="none" stroke="#3f564e" strokeWidth="2" />
-      <rect x="68" y="78" width="22" height="14" rx="3" fill="#c9a227" />
-      <circle cx="120" cy="86" r="8" fill="#0e1613" stroke="#4b625a" strokeWidth="2" />
-      <circle cx="120" cy="86" r="3" fill="#2b4a6b" />
+      <rect x="58" y="62" width="84" height="80" rx="12" fill="#25352f" />
+      <rect x="58" y="62" width="84" height="80" rx="12" fill="none" stroke="#3f564e" strokeWidth="2" />
+      <rect x="68" y="71" width="22" height="14" rx="3" fill="#8f9f9a" />
+      <circle cx="120" cy="79" r="8" fill="#0e1613" stroke="#4b625a" strokeWidth="2" />
+      <circle cx="120" cy="79" r="3" fill="#2b4a6b" />
       {children}
-      {[[66, 138], [134, 138], [66, 100], [134, 100]].map(([cx, cy]) => (
+      {[[66, 134], [134, 134], [66, 94], [134, 94]].map(([cx, cy]) => (
         <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="2.4" fill="#9aa9a4" />
       ))}
     </>
@@ -53,29 +53,44 @@ function ScreenArt() {
   return (
     <svg viewBox="0 0 200 150" className="art" aria-hidden="true">
       <defs>
-        <linearGradient id="scrGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#38bdf8" />
-          <stop offset="1" stopColor="#6366f1" />
+        <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#0ea5e9" />
+          <stop offset=".55" stopColor="#6366f1" />
+          <stop offset="1" stopColor="#f97316" />
+        </linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#23393c" />
+          <stop offset="1" stopColor="#0f1c1f" />
         </linearGradient>
       </defs>
-      <PhoneBody>
-        <rect x="68" y="100" width="64" height="34" rx="4" fill="#3b4f48" />
-        <rect x="74" y="106" width="52" height="4" rx="2" fill="#566d65" />
-        <rect x="74" y="114" width="36" height="4" rx="2" fill="#566d65" />
-      </PhoneBody>
+
+      {/* موبايل بشاشة شغالة */}
+      <rect x="12" y="16" width="64" height="112" rx="10" fill="#0e1613" />
+      <rect x="15" y="19" width="58" height="106" rx="8" fill="url(#wall)" />
+      <circle cx="44" cy="25" r="2.6" fill="#0e1613" />
+      <text x="44" y="64" textAnchor="middle" fontSize="16" fontWeight="700" fill="#fff">9:30</text>
+
+      {/* الشاشة المفكوكة والفلاتة */}
       <g className="float">
-        <rect x="54" y="4" width="92" height="56" rx="9" fill="#0e1613" />
-        <rect x="58" y="8" width="84" height="48" rx="6" fill="url(#scrGrad)" />
-        <polygon points="58,8 96,8 74,56 58,56" fill="#fff" opacity=".2" />
-        <rect x="90" y="10" width="20" height="4" rx="2" fill="#0e1613" opacity=".6" />
+        <rect x="88" y="10" width="60" height="106" rx="9" fill="#0e1613" />
+        <rect x="91" y="13" width="54" height="100" rx="7" fill="url(#glass)" />
+        <polygon points="91,13 118,13 91,68" fill="#fff" opacity=".08" />
+        <circle cx="118" cy="19" r="2.4" fill="#000" />
+        <rect x="104" y="113" width="28" height="12" fill="#d9822b" />
+        <rect x="101" y="125" width="34" height="15" rx="2" fill="#e8963a" />
+        <rect x="107" y="128" width="9" height="9" rx="1.5" fill="#1a1a1a" />
+        <rect x="120" y="128" width="9" height="9" rx="1.5" fill="#b8863b" />
       </g>
-      <path d="M100 62 v6 m-4 -3 l4 4 l4 -4" stroke="#f5c518" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <g transform="rotate(35 168 100)">
-        <rect x="165" y="70" width="6" height="40" rx="2" fill="#b8c4c0" />
-        <rect x="162" y="104" width="12" height="26" rx="5" fill="#f5c518" />
-      </g>
-      <text x="26" y="30" fontSize="14" fill="#f5c518">✦</text>
-      <text x="170" y="26" fontSize="10" fill="#f5c518">✦</text>
+
+      {/* عدة الفك */}
+      {[160, 169, 178].map((x) => (
+        <g key={x}>
+          <rect x={x} y="16" width="3" height="34" rx="1.5" fill="#aab6b2" />
+          <rect x={x - 2} y="48" width="7" height="22" rx="3" fill="#2d3f3a" />
+        </g>
+      ))}
+      <polygon points="160,98 182,98 171,122" fill="#3b82f6" />
+      <circle cx="171" cy="84" r="6" fill="none" stroke="#9aa9a4" strokeWidth="2" />
     </svg>
   );
 }
@@ -90,16 +105,20 @@ function BatteryArt() {
         </linearGradient>
       </defs>
       <PhoneBody>
-        <rect x="68" y="100" width="64" height="34" rx="4" fill="none" stroke="#566d65" strokeWidth="2" strokeDasharray="5 4" />
+        <rect x="68" y="96" width="64" height="34" rx="4" fill="none" stroke="#566d65" strokeWidth="2" strokeDasharray="5 4" />
       </PhoneBody>
       <g className="float">
-        <rect x="62" y="14" width="76" height="40" rx="7" fill="url(#batGrad)" />
-        <rect x="138" y="27" width="7" height="14" rx="2" fill="#15803d" />
-        <polygon points="104,20 90,36 99,36 95,50 111,32 102,32" fill="#fff8d9" />
+        <rect x="62" y="8" width="76" height="40" rx="7" fill="url(#batGrad)" />
+        <rect x="138" y="21" width="7" height="14" rx="2" fill="#15803d" />
+        <polygon points="104,14 90,30 99,30 95,44 111,26 102,26" fill="#fff" />
       </g>
-      <path d="M100 58 v8 m-4 -3 l4 4 l4 -4" stroke="#f5c518" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <text x="28" y="34" fontSize="14" fill="#f5c518">✦</text>
-      <text x="166" y="30" fontSize="10" fill="#f5c518">✦</text>
+      <path d="M100 52 v8 m-4 -3 l4 4 l4 -4" stroke="#0f5c4d" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      {[160, 169].map((x) => (
+        <g key={x}>
+          <rect x={x} y="40" width="3" height="30" rx="1.5" fill="#aab6b2" />
+          <rect x={x - 2} y="68" width="7" height="22" rx="3" fill="#2d3f3a" />
+        </g>
+      ))}
     </svg>
   );
 }
@@ -278,7 +297,19 @@ export default function App() {
         </a>
       </header>
 
+      <nav className="quick" aria-label="أقسام الموقع">
+        <a href="#offers">🔥 العروض</a>
+        <a href="#services">🛠️ الصيانة</a>
+        <a href="#nokia">🔋 نوكيا</a>
+        <a href="#products">🛒 المنتجات</a>
+        <a href="#visit">📍 المحل</a>
+      </nav>
+
       <main>
+        {SHOP.signImage && (
+          <img className="sign" src={SHOP.signImage} alt={SHOP.name} />
+        )}
+
         {SHOP.shopPhoto && (
           <figure className="cover">
             <img src={SHOP.shopPhoto} alt={`محل ${SHOP.name}`} />
@@ -287,10 +318,6 @@ export default function App() {
               <span>📍 {SHOP.village}</span>
             </figcaption>
           </figure>
-        )}
-
-        {SHOP.signImage && (
-          <img className="sign" src={SHOP.signImage} alt={SHOP.name} />
         )}
 
         <section className="hero">
@@ -319,6 +346,12 @@ export default function App() {
           </div>
         </section>
 
+        <ul className="trust">
+          <li><span>⚡</span>صيانة فورية</li>
+          <li><span>💰</span>أسعار واضحة</li>
+          <li><span>🎁</span>هدايا مع العروض</li>
+        </ul>
+
         <div className="offer">
           <span>🎁</span>
           <div>
@@ -335,7 +368,7 @@ export default function App() {
           <p className="hint">اضغط + لإضافة العرض لطلبك.</p>
           <ul className="product-grid">
             {OFFERS.map((item) => (
-              <li className="product-card" key={item.id}>
+              <li className={`product-card${cart[item.id] ? " in" : ""}`} key={item.id}>
                 <div className="product-image art-wrap">
                   {item.oldPrice > item.price && (
                     <span className="badge">
@@ -392,7 +425,7 @@ export default function App() {
 
           <ul className="product-grid">
             {PRODUCTS[tab].map((item) => (
-              <li className="product-card" key={item.id}>
+              <li className={`product-card${cart[item.id] ? " in" : ""}`} key={item.id}>
                 <div className="product-image">
                   {item.image ? (
                     <img src={item.image} alt={item.name} loading="lazy" />
@@ -450,6 +483,18 @@ export default function App() {
           © {new Date().getFullYear()} {SHOP.name} – {SHOP.village}
         </footer>
       </main>
+
+      {count === 0 && !open && (
+        <a
+          className="fab"
+          href={`https://wa.me/${SHOP.whatsapp}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="كلمنا على واتساب"
+        >
+          💬
+        </a>
+      )}
 
       {count > 0 && !open && (
         <button className="cartbar" onClick={openOrder}>
