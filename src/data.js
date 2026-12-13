@@ -17,7 +17,7 @@ export const SHOP = {
   mapsUrl: "https://maps.app.goo.gl/jzhdACHLiubGPZSDA",
 
   signImage: "/sigo.jpg",
-  shopPhoto: "/shop.jpg",
+  shopPhoto: "/shop.jpeg",
 };
 
 export const SERVICES = [
