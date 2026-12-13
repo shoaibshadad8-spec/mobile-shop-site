@@ -1,0 +1,52 @@
+:root{--g:#0f5c4d;--gd:#0a3f35;--y:#f5c518;--bg:#f4f7f6;--ink:#12261f;--mut:#5b6f68;--line:#d9e3df;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding-bottom:80px}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+main{max-width:720px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--gd);color:#fff}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--y);color:#241c00;font-weight:800;padding:12px 24px;text-decoration:none;cursor:pointer;text-align:center}
+.btn.small{padding:6px 16px}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #ffffff88}
+.btn.ghost.dark{color:var(--g);border-color:var(--g)}
+.btn.wa{width:100%;background:#1fa855;color:#fff;margin-top:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{margin:0 -16px;padding:28px 16px 36px;background:var(--g);color:#fff;display:grid;grid-template-columns:1fr 120px;gap:16px;align-items:center}
+.kicker{margin:0;color:var(--y);font-weight:600}
+h1{font-size:clamp(2rem,8vw,3rem);font-weight:900;line-height:1.25;margin:4px 0 8px}
+.two{background:var(--y);color:#241c00;padding:0 10px;border-radius:10px;display:inline-block}
+.lead{opacity:.9;margin:0 0 16px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.owner{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid var(--y)}
+.owner.fallback{display:grid;place-items:center;background:var(--gd);font-size:3rem;font-weight:900}
+.offer{margin:16px 0;padding:12px 16px;border-radius:var(--r);background:#fff6cf;border:2px dashed var(--y)}
+.sec{padding:20px 0}
+h2{font-size:1.5rem;font-weight:900;margin:0 0 6px}
+.hint{color:var(--mut);margin:4px 0 12px;font-size:.95rem}
+.list,.mini{list-style:none;margin:0;padding:0;background:#fff;border-radius:var(--r);border:1px solid var(--line)}
+.item,.mini li{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;gap:12px}
+.item+.item,.mini li+li{border-top:1px solid var(--line)}
+.name{display:block;font-weight:600}
+.price{color:var(--g);font-weight:800}
+.add,.qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--g);background:#fff;color:var(--g);font-size:1.4rem;font-weight:800;cursor:pointer;line-height:1}
+.add:active,.qty button:active{background:var(--g);color:#fff}
+.qty{display:inline-flex;align-items:center;gap:12px;font-weight:800}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}
+.tabs .on{background:var(--g);color:#fff;border-color:var(--g)}
+.steps{padding-inline-start:20px}.steps li{margin-bottom:8px}
+.visit{display:grid;gap:16px}
+.visit img{width:100%;border-radius:var(--r);max-height:260px;object-fit:cover}
+footer{text-align:center;color:var(--mut);padding:24px 16px}
+.cartbar{position:fixed;inset-inline:12px;bottom:12px;z-index:6;display:flex;justify-content:space-between;border:0;border-radius:var(--r);background:var(--y);color:#241c00;font-weight:800;padding:14px 18px;box-shadow:0 6px 20px #0004;cursor:pointer}
+.overlay{position:fixed;inset:0;z-index:10;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:16px 18px 24px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center}
+.x{border:0;background:none;font-size:1.3rem;cursor:pointer}
+.sheet label{display:block;margin-top:12px;font-weight:600}
+.sheet input:not([type=radio]),.sheet textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid #b9c7c2;border-radius:10px}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:14px 0 0;padding:6px 12px 10px}
+.radio{display:flex;gap:8px;align-items:center;font-weight:400!important}
+.total{font-weight:800;color:var(--g)}
+.err{color:#b3261e}
+@media (prefers-reduced-motion:no-preference){.overlay{animation:f .2s}@keyframes f{from{opacity:0}}}
